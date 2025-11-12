@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= product.name %> - MiniShop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+  <h2><%= product.name %></h2>
+  <img src="<%= product.image %>" alt="<%= product.name %>" width="200">
+  <p><%= product.description %></p>
+  <p><b>Price:</b> Ksh <%= product.price %></p>
+
+  <form action="/cart/add/<%= product._id %>" method="POST">
+    <button type="submit">Add to Cart</button>
+  </form>
+
+  <a href="/">← Back to shop</a>
+</body>
+</html>

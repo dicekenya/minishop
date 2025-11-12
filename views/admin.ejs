@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Panel - MiniShop</title>
+ <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+  <h1>Admin Panel</h1>
+  <a href="/admin/add">Add Product</a>
+  <br><br>
+
+  <table border="1" cellpadding="10">
+    <tr>
+      <th>Name</th>
+      <th>Price</th>
+      <th>Description</th>
+      <th>Actions</th>
+    </tr>
+    <% products.forEach(product => { %>
+      <tr>
+        <td><%= product.name %></td>
+        <td>Ksh <%= product.price %></td>
+        <td><%= product.description %></td>
+        <td>
+          <a href="/admin/delete/<%= product._id %>">Delete</a>
+        </td>
+      </tr>
+    <% }) %>
+  </table>
+
+  <br>
+  <a href="/">Back to Shop</a>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Cart - MiniShop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <h1>Your Cart</h1>
+
+  <% if (cart.length === 0) { %>
+    <p>Your cart is empty.</p>
+  <% } else { %>
+    <table border="1" cellpadding="10">
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+      </tr>
+      <% let total = 0; %>
+      <% cart.forEach(item => { %>
+        <% total += item.price * item.qty; %>
+        <tr>
+          <td><%= item.name %></td>
+          <td>Ksh <%= item.price %></td>
+          <td><%= item.qty %></td>
+          <td>Ksh <%= item.price * item.qty %></td>
+          <td>
+            <form action="/cart/remove" method="POST">
+              <input type="hidden" name="id" value="<%= item.id %>">
+              <button type="submit">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </table>
+
+    <div class="total"><b>Total:</b> Ksh <%= total %></div>
+
+    <!-- Proceed to checkout button -->
+    <form action="/checkout" method="GET">
+      <button type="submit">Proceed to Checkout</button>
+    </form>
+  <% } %>
+
+  <br>
+  <a href="/">Continue Shopping</a>
+</body>
+</html>

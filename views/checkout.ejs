@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Checkout - MiniShop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="checkout-body">
+  <div class="checkout-container">
+    <h2>Checkout</h2>
+    <h3>Your Order:</h3>
+
+    <ul class="order-list">
+      <% cart.forEach(item => { %>
+        <li><%= item.name %> - Ksh <%= item.price %></li>
+      <% }) %>
+    </ul>
+
+    <p class="total">Total: <b>Ksh <%= cart.reduce((sum, item) => sum + item.price, 0) %></b></p>
+
+    <form action="/checkout" method="POST" id="checkoutForm" class="checkout-form">
+      <label for="paymentType">Choose Payment Option:</label>
+      <select name="paymentType" id="paymentType">
+        <option value="stk">Pay via M-Pesa (STK Push)</option>
+        <option value="manual">Send Money Manually</option>
+      </select>
+
+      <div id="stkSection" class="payment-section">
+        <label>Enter your M-Pesa number:</label>
+        <input type="text" name="phone" placeholder="07xxxxxxxx" required>
+        <button type="submit" class="checkout-btn">Pay Now</button>
+      </div>
+
+      <div id="manualSection" class="payment-section" style="display: none;">
+        <p>Lipa Na POCHI: 0707850704</p>
+        <p><strong>Till Number:</strong>XXXXXX </p>
+        <p><strong>Paybill:</strong> 522522 (Account: 1300179872)</p>
+        <label>Enter Transaction Code:</label>
+        <input type="text" name="transactionCode" placeholder="e.g. QBG45SDF56">
+        <button type="submit" class="checkout-btn">Submit Payment</button>
+      </div>
+    </form>
+
+    <br>
+    <a href="/" class="back-link">← Back to Home</a>
+  </div>
+
+  <script>
+    const paymentType = document.getElementById('paymentType');
+    const stkSection = document.getElementById('stkSection');
+    const manualSection = document.getElementById('manualSection');
+
+    paymentType.addEventListener('change', function() {
+      if (this.value === 'manual') {
+        stkSection.style.display = 'none';
+        manualSection.style.display = 'block';
+      } else {
+        stkSection.style.display = 'block';
+        manualSection.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>
